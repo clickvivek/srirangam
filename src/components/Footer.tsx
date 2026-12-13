@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Mail, MessageSquare, Lightbulb } from 'lucide-react';
-import ContactFormPopup from './ContactFormPopup';
 import DidYouKnow from './DidYouKnow';
 import { getDictionary } from '../dictionaries';
 
@@ -50,7 +49,9 @@ export default async function Footer({ lang }: { lang: string }) {
               </li>
               <li>
                 <MessageSquare />
-                <ContactFormPopup label={dict.footer.contactForm} />
+                <Link href={`/${lang}/contact`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                  {dict.footer.contactForm}
+                </Link>
               </li>
             </ul>
           </div>

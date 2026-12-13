@@ -49,7 +49,7 @@ export default async function Footer({ lang }: { lang: string }) {
               </li>
               <li>
                 <MessageSquare />
-                <Link href={`/${lang}/contact`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                <Link href="/contact" style={{ color: 'inherit', textDecoration: 'underline' }}>
                   {dict.footer.contactForm}
                 </Link>
               </li>

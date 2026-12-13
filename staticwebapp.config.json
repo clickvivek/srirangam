@@ -1,7 +1,4 @@
 {
-  "platform": {
-    "apiRuntime": "node:20"
-  },
   "routes": [
     {
       "route": "/",
@@ -13,5 +10,8 @@
       "redirect": "/srirangam/en",
       "statusCode": 301
     }
-  ]
+  ],
+  "navigationFallback": {
+    "rewrite": "/srirangam/index.html"
+  }
 }

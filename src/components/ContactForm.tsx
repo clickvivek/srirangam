@@ -17,13 +17,25 @@ export default function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch('/srirangam/api/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, email, message })
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '1667f2d8-f477-42ca-a1d0-1b0d922b0b26',
+          subject: 'New Contact Message from Srirangam.net',
+          name,
+          phone,
+          email: email || 'Not provided',
+          message,
+        }),
       });
 
-      if (res.ok) {
+      const data = await res.json();
+
+      if (res.ok && data.success) {
         setIsSuccess(true);
         setName('');
         setPhone('');
